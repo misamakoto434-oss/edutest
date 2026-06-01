@@ -495,9 +495,9 @@ nav.topnav{
   </div>
   <div class="nav-spacer"></div>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="goPage('teacher')">👩‍🏫 Teacher</button>
-    <button class="nav-tab" onclick="goPage('student')">👨‍🎓 Student</button>
-    <button class="nav-tab" onclick="goPage('settings')">⚙️ Settings</button>
+    <button class="nav-tab" onclick="requirePassword('teacher')">👩‍🏫 Teacher</button>
+    <button class="nav-tab active" onclick="goPage('student')">👨‍🎓 Student</button>
+    <button class="nav-tab" onclick="requirePassword('settings')">⚙️ Settings</button>
   </div>
 </nav>
 
@@ -739,6 +739,29 @@ const PRESET_TG = {
 /* ═══════════════════════════════════════
    PAGE ROUTER
 ═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   ПАРОЛЬ ДЛЯ УЧИТЕЛЯ
+   Измените 'teacher2024' на свой пароль
+═══════════════════════════════════════ */
+const TEACHER_PASSWORD = 'teacher2024';
+let teacherUnlocked = false;
+
+function requirePassword(name) {
+  if (teacherUnlocked) {
+    goPage(name);
+    return;
+  }
+  const input = prompt('🔐 Введите пароль преподавателя:');
+  if (input === null) return; // отмена
+  if (input === TEACHER_PASSWORD) {
+    teacherUnlocked = true;
+    goPage(name);
+    toast('Добро пожаловать! Доступ открыт. 🎓', 'success');
+  } else {
+    toast('❌ Неверный пароль. Попробуйте снова.', 'error');
+  }
+}
+
 function goPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
@@ -1261,6 +1284,8 @@ function esc(s) {
 ═══════════════════════════════════════ */
 updateTgStatusInline();
 renderSavedTests();
+// Показываем страницу студента по умолчанию
+goPage('student');
 </script>
 </body>
 </html>
