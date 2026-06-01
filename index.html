@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>EduTest Pro — Smart Testing Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════
+   TOKENS
+═══════════════════════════════════ */
+:root{
+  --bg:#0a0e1a;
+  --surface:#111827;
+  --card:#161d2e;
+  --card2:#1c2438;
+  --border:rgba(255,255,255,.08);
+  --border2:rgba(255,255,255,.14);
+  --text:#f0f4ff;
+  --muted:#8896b3;
+  --muted2:#5a6a85;
+  --accent:#4f8ef7;
+  --accent2:#7bb3ff;
+  --green:#22d3a0;
+  --gold:#f5c842;
+  --red:#ff5c6a;
+  --tg:#29b6f6;
+  --r:12px;
+  --r2:8px;
+  --sh:0 4px 32px rgba(0,0,0,.45);
+  --sh2:0 2px 12px rgba(0,0,0,.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Epilogue',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ═══════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ═══════════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════════ */
+.shell{display:grid;grid-template-rows:auto 1fr;min-height:100vh}
+
+/* ═══════════════════════════════════
+   TOP NAV
+═══════════════════════════════════ */
+nav.topnav{
+  background:rgba(10,14,26,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  padding:0 24px;
+  display:flex;align-items:center;gap:16px;
+  height:58px;
+  position:sticky;top:0;z-index:100;
+}
+.logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.25rem;font-weight:800;
+  color:var(--text);
+  display:flex;align-items:center;gap:9px;
+  flex-shrink:0;
+}
+.logo-dot{
+  width:28px;height:28px;border-radius:7px;
+  background:linear-gradient(135deg,var(--accent),var(--tg));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+.nav-spacer{flex:1}
+.nav-tabs{display:flex;gap:2px;background:var(--surface);padding:4px;border-radius:var(--r);border:1px solid var(--border)}
+.nav-tab{
+  padding:6px 16px;border-radius:8px;
+  background:transparent;border:none;
+  color:var(--muted);font-family:'Epilogue',sans-serif;
+  font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.nav-tab.active{background:var(--accent);color:#fff;box-shadow:0 2px 12px rgba(79,142,247,.4)}
+.nav-tab:not(.active):hover{color:var(--text);background:var(--card2)}
+
+/* ═══════════════════════════════════
+   PAGES
+═══════════════════════════════════ */
+.page{display:none;animation:fadeUp .3s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════════════════
+   SETUP PAGE
+═══════════════════════════════════ */
+.setup-wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+.setup-hero{
+  background:linear-gradient(135deg,rgba(79,142,247,.12),rgba(41,182,246,.06));
+  border:1px solid rgba(79,142,247,.2);
+  border-radius:var(--r);
+  padding:28px 32px;
+  margin-bottom:28px;
+  position:relative;overflow:hidden;
+}
+.setup-hero::after{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(79,142,247,.15),transparent 70%);
+}
+.setup-hero h1{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;margin-bottom:6px}
+.setup-hero p{color:var(--muted);font-size:.88rem;line-height:1.6}
+.setup-hero .step-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.step-chip{
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 11px;border-radius:20px;
+  border:1px solid rgba(79,142,247,.3);
+  color:var(--accent2);background:rgba(79,142,247,.1);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ─── Config Block ─── */
+.config-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:24px 28px;margin-bottom:20px;
+  box-shadow:var(--sh2);
+}
+.config-card h3{
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:18px;display:flex;align-items:center;gap:8px;
+}
+.config-card h3 span{font-size:16px}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.form-row2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.field input,.field textarea,.field select{
+  background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:var(--r2);padding:10px 14px;
+  color:var(--text);font-family:'Epilogue',sans-serif;font-size:.88rem;
+  outline:none;transition:border .2s,box-shadow .2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.15);
+}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted2)}
+.field textarea{resize:vertical;min-height:68px}
+.field select option{background:var(--surface)}
+
+/* ─── TG config ─── */
+.tg-banner{
+  background:linear-gradient(135deg,rgba(41,182,246,.1),rgba(41,182,246,.05));
+  border:1px solid rgba(41,182,246,.2);
+  border-radius:var(--r);padding:18px 22px;margin-bottom:20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.tg-icon{font-size:26px;flex-shrink:0;margin-top:2px}
+.tg-banner h4{font-size:.88rem;font-weight:600;color:var(--tg);margin-bottom:4px}
+.tg-banner p{font-size:.78rem;color:var(--muted);line-height:1.6}
+.tg-banner code{
+  display:inline-block;background:rgba(255,255,255,.07);
+  border-radius:4px;padding:1px 6px;font-size:.8rem;color:var(--accent2);
+  margin-top:4px;word-break:break-all;
+}
+
+/* ─── Question Builder ─── */
+.q-builder-header{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;margin-bottom:16px;
+}
+.q-builder-header h3{
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.1em;
+  display:flex;align-items:center;gap:8px;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 18px;border-radius:var(--r2);border:none;
+  font-family:'Epilogue',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 14px rgba(79,142,247,.35)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,142,247,.45)}
+.btn-ghost{background:var(--card2);color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);background:var(--surface)}
+.btn-danger{background:rgba(255,92,106,.12);color:var(--red);border:1px solid rgba(255,92,106,.25)}
+.btn-danger:hover{background:rgba(255,92,106,.2)}
+.btn-tg{background:linear-gradient(135deg,rgba(41,182,246,.2),rgba(41,182,246,.1));color:var(--tg);border:1px solid rgba(41,182,246,.3)}
+.btn-tg:hover{background:rgba(41,182,246,.25)}
+.btn-green{background:linear-gradient(135deg,var(--green),#1ab87a);color:#fff;box-shadow:0 3px 14px rgba(34,211,160,.3)}
+.btn-green:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(34,211,160,.4)}
+.btn-sm{padding:6px 13px;font-size:.75rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+.q-card-build{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px 22px;margin-bottom:12px;
+  position:relative;
+}
+.q-card-build:hover{border-color:var(--border2)}
+.q-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.q-num-badge{
+  font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(79,142,247,.15);color:var(--accent2);
+  border-radius:20px;padding:3px 10px;flex-shrink:0;
+}
+.q-head input[type="text"]{
+  flex:1;background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:var(--r2);padding:9px 13px;
+  color:var(--text);font-family:'Epilogue',sans-serif;font-size:.9rem;
+  outline:none;min-width:0;
+}
+.q-head input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.12)}
+.options-build{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.option-build-row{display:flex;align-items:center;gap:8px}
+.correct-radio{
+  width:20px;height:20px;accent-color:var(--green);
+  cursor:pointer;flex-shrink:0;
+}
+.opt-letter{
+  width:26px;height:26px;border-radius:6px;
+  background:rgba(255,255,255,.06);color:var(--muted);
+  font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.opt-input{
+  flex:1;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--r2);padding:8px 12px;
+  color:var(--text);font-family:'Epilogue',sans-serif;font-size:.85rem;
+  outline:none;
+}
+.opt-input:focus{border-color:var(--accent)}
+.opt-correct-label{font-size:.7rem;color:var(--green);font-weight:600;white-space:nowrap}
+.add-opt-btn{
+  background:transparent;border:1px dashed var(--border2);
+  border-radius:var(--r2);padding:7px 14px;
+  color:var(--muted2);font-family:'Epilogue',sans-serif;font-size:.78rem;
+  cursor:pointer;transition:all .2s;width:100%;
+}
+.add-opt-btn:hover{border-color:var(--accent);color:var(--accent)}
+.q-delete-btn{
+  position:absolute;top:14px;right:14px;
+  background:rgba(255,92,106,.1);border:1px solid rgba(255,92,106,.2);
+  border-radius:6px;padding:5px 8px;cursor:pointer;
+  color:var(--red);font-size:12px;
+  transition:all .2s;
+}
+.q-delete-btn:hover{background:rgba(255,92,106,.2)}
+
+/* ─── Test List ─── */
+.test-list-wrap{margin-top:24px}
+.test-list-empty{
+  text-align:center;padding:48px 20px;
+  color:var(--muted2);font-size:.88rem;
+}
+.test-list-empty .empty-icon{font-size:48px;margin-bottom:12px}
+.saved-test-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 22px;margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  transition:border .2s;cursor:default;
+}
+.saved-test-card:hover{border-color:var(--border2)}
+.saved-test-icon{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--tg));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+}
+.saved-test-info{flex:1;min-width:0}
+.saved-test-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:3px;truncate}
+.saved-test-meta{font-size:.75rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.saved-test-meta span{display:flex;align-items:center;gap:4px}
+.saved-test-actions{display:flex;gap:6px;flex-shrink:0}
+
+/* ═══════════════════════════════════
+   STUDENT PAGE
+═══════════════════════════════════ */
+.student-wrap{max-width:700px;margin:0 auto;padding:32px 20px 64px}
+
+/* pick screen */
+.pick-header{text-align:center;padding:28px 0 32px}
+.pick-header h2{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:8px}
+.pick-header p{color:var(--muted);font-size:.88rem}
+.test-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.test-pick-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 20px;cursor:pointer;transition:all .25s;
+  display:flex;flex-direction:column;gap:10px;
+}
+.test-pick-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 32px rgba(79,142,247,.18)}
+.tpc-icon{
+  width:46px;height:46px;border-radius:11px;
+  background:linear-gradient(135deg,rgba(79,142,247,.2),rgba(79,142,247,.1));
+  border:1px solid rgba(79,142,247,.2);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.tpc-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
+.tpc-meta{font-size:.75rem;color:var(--muted)}
+.tpc-arrow{color:var(--muted2);font-size:.8rem;margin-top:auto}
+
+/* student auth */
+.s-auth-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px;margin-bottom:20px;
+}
+.s-auth-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px}
+.s-auth-card p{color:var(--muted);font-size:.8rem;margin-bottom:18px}
+
+/* exam header */
+.exam-header{
+  background:linear-gradient(135deg,rgba(79,142,247,.12),rgba(41,182,246,.06));
+  border:1px solid rgba(79,142,247,.18);border-radius:var(--r);
+  padding:22px 26px;margin-bottom:24px;
+}
+.exam-header h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:4px}
+.exam-header p{color:var(--muted);font-size:.82rem}
+.exam-progress{
+  display:flex;align-items:center;gap:12px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:13px 18px;margin-bottom:20px;
+}
+.ep-label{font-size:.75rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.ep-bar-wrap{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.ep-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--tg));border-radius:3px;transition:width .4s ease}
+.ep-count{font-size:.75rem;font-weight:700;white-space:nowrap}
+
+/* student question card */
+.sq-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:22px 24px;margin-bottom:14px;transition:box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.sq-card::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--accent),var(--tg));
+}
+.sq-num{font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:7px}
+.sq-text{font-size:.98rem;font-weight:500;line-height:1.65;margin-bottom:16px}
+.sq-text em{
+  font-style:normal;font-weight:700;color:var(--accent2);
+  background:rgba(79,142,247,.1);padding:1px 6px;border-radius:4px;
+}
+.sq-options{display:flex;flex-direction:column;gap:8px}
+.sq-opt-label{
+  display:flex;align-items:center;gap:11px;
+  padding:11px 14px;border-radius:var(--r2);
+  border:1.5px solid var(--border);background:rgba(255,255,255,.03);
+  cursor:pointer;transition:all .2s;user-select:none;
+  font-size:.88rem;color:var(--muted);
+}
+.sq-opt-label:hover{border-color:rgba(79,142,247,.4);background:rgba(79,142,247,.06);color:var(--text)}
+.sq-opt-label input{display:none}
+.sq-radio{
+  width:18px;height:18px;min-width:18px;border-radius:50%;
+  border:2px solid var(--border2);background:transparent;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.sq-radio::after{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--accent);opacity:0;transform:scale(0);transition:all .15s;
+}
+.sq-opt-label input:checked + .sq-radio{border-color:var(--accent);background:rgba(79,142,247,.1)}
+.sq-opt-label input:checked + .sq-radio::after{opacity:1;transform:scale(1)}
+.sq-opt-label:has(input:checked){border-color:var(--accent);background:rgba(79,142,247,.07);color:var(--text);font-weight:500}
+.sq-opt-key{font-size:.68rem;font-weight:800;color:var(--muted2);min-width:18px}
+
+/* result screen */
+.result-screen{
+  text-align:center;padding:40px 20px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);margin-top:20px;
+}
+.result-score-circle{
+  width:100px;height:100px;border-radius:50%;
+  border:4px solid;margin:0 auto 20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+}
+.result-score-circle .big{font-size:1.8rem;font-weight:800;line-height:1}
+.result-score-circle .small{font-size:.7rem;color:var(--muted)}
+.result-screen h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;margin-bottom:8px}
+.result-screen p{color:var(--muted);font-size:.85rem;margin-bottom:22px}
+.result-breakdown{
+  background:var(--card2);border-radius:var(--r2);padding:16px;
+  text-align:left;margin-bottom:22px;
+}
+.rb-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 0;border-bottom:1px solid var(--border);font-size:.82rem;
+}
+.rb-row:last-child{border:none}
+.rb-q{color:var(--muted);flex:1;margin-right:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-answer{display:flex;align-items:center;gap:8px}
+.rb-your{font-weight:600}
+.rb-badge{
+  font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:20px;
+}
+.rb-badge.ok{background:rgba(34,211,160,.15);color:var(--green)}
+.rb-badge.fail{background:rgba(255,92,106,.15);color:var(--red)}
+.tg-sent-note{
+  background:rgba(41,182,246,.08);border:1px solid rgba(41,182,246,.2);
+  border-radius:var(--r2);padding:12px 16px;
+  font-size:.78rem;color:var(--tg);
+  display:flex;align-items:center;gap:8px;margin-bottom:18px;
+}
+
+/* ═══════════════════════════════════
+   SETTINGS PAGE
+═══════════════════════════════════ */
+.settings-wrap{max-width:620px;margin:0 auto;padding:32px 20px 64px}
+.settings-wrap h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:6px}
+.settings-wrap .sub{color:var(--muted);font-size:.83rem;margin-bottom:28px}
+.setting-group{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:24px 26px;margin-bottom:16px;
+}
+.setting-group h4{
+  font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.tg-how{
+  background:var(--card2);border-radius:var(--r2);padding:14px 16px;margin-top:14px;
+}
+.tg-how h5{font-size:.78rem;font-weight:700;color:var(--accent2);margin-bottom:8px}
+.tg-how ol{padding-left:18px;font-size:.78rem;color:var(--muted);line-height:2}
+.tg-how code{
+  background:rgba(255,255,255,.08);padding:1px 6px;border-radius:4px;
+  font-size:.76rem;color:var(--tg);
+}
+.tg-how a{color:var(--tg);text-decoration:none}
+.tg-how a:hover{text-decoration:underline}
+.save-status{
+  font-size:.76rem;padding:5px 12px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:5px;margin-left:10px;
+}
+.save-status.ok{background:rgba(34,211,160,.1);color:var(--green)}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+#toast-wrap{
+  position:fixed;bottom:20px;right:20px;z-index:9999;
+  display:flex;flex-direction:column;gap:8px;
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:var(--r2);
+  background:var(--card2);border:1px solid var(--border2);
+  box-shadow:var(--sh);font-size:.82rem;font-weight:500;
+  min-width:240px;max-width:340px;
+  border-left:3px solid var(--green);
+  animation:slideIn .3s ease;
+}
+.toast.error{border-left-color:var(--red)}
+.toast.info{border-left-color:var(--tg)}
+@keyframes slideIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* ═══════════════════════════════════
+   MISC
+═══════════════════════════════════ */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:20px 0}
+.tag{
+  font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;
+}
+.tag-blue{background:rgba(79,142,247,.12);color:var(--accent2);border:1px solid rgba(79,142,247,.2)}
+.tag-green{background:rgba(34,211,160,.1);color:var(--green);border:1px solid rgba(34,211,160,.2)}
+.tag-gold{background:rgba(245,200,66,.1);color:var(--gold);border:1px solid rgba(245,200,66,.2)}
+.tag-tg{background:rgba(41,182,246,.1);color:var(--tg);border:1px solid rgba(41,182,246,.2)}
+.empty-state{text-align:center;padding:36px 20px;color:var(--muted2)}
+.empty-state .ei{font-size:40px;margin-bottom:10px}
+.spin{
+  width:16px;height:16px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;
+  animation:rot .5s linear infinite;display:none;
+}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav class="topnav">
+  <div class="logo">
+    <div class="logo-dot">🎓</div>
+    EduTest Pro
+  </div>
+  <div class="nav-spacer"></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goPage('teacher')">👩‍🏫 Teacher</button>
+    <button class="nav-tab" onclick="goPage('student')">👨‍🎓 Student</button>
+    <button class="nav-tab" onclick="goPage('settings')">⚙️ Settings</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ TEACHER PAGE ═══════════════ -->
+<div id="page-teacher" class="page active">
+<div class="setup-wrap">
+
+  <div class="setup-hero">
+    <h1>Test Constructor ✏️</h1>
+    <p>Create tests with any number of questions and options. Set correct answers — only you see them.<br>After a student submits, results arrive instantly in your Telegram.</p>
+    <div class="step-chips">
+      <span class="step-chip">① Configure Telegram</span>
+      <span class="step-chip">② Create Questions</span>
+      <span class="step-chip">③ Save & Share</span>
+    </div>
+  </div>
+
+  <!-- TG reminder -->
+  <div class="tg-banner">
+    <div class="tg-icon">📲</div>
+    <div>
+      <h4>Telegram Integration Required</h4>
+      <p>Go to <strong>Settings</strong> tab and enter your Bot Token + Chat ID before creating tests.<br>
+      Each student submission will be delivered as a formatted message.<br>
+      <code id="tg-status-inline">Status: checking…</code></p>
+    </div>
+  </div>
+
+  <!-- Test Meta -->
+  <div class="config-card">
+    <h3><span>📋</span> Test Information</h3>
+    <div class="form-row2">
+      <div class="field">
+        <label>Test Title <span style="color:var(--red)">*</span></label>
+        <input type="text" id="test-title" placeholder="e.g. Unit 3 — Grammar Review" maxlength="80"/>
+      </div>
+      <div class="field">
+        <label>Subject / Category</label>
+        <input type="text" id="test-subject" placeholder="e.g. English B1"/>
+      </div>
+    </div>
+    <div style="margin-top:12px" class="field">
+      <label>Description (optional)</label>
+      <textarea id="test-desc" placeholder="Instructions shown to students before the test…"></textarea>
+    </div>
+  </div>
+
+  <!-- Question Builder -->
+  <div class="config-card">
+    <div class="q-builder-header">
+      <h3><span>❓</span> Questions</h3>
+      <button class="btn btn-primary btn-sm" onclick="addQuestion()">＋ Add Question</button>
+    </div>
+    <div id="questions-container">
+      <!-- Questions injected here -->
+    </div>
+    <div id="no-q-msg" class="empty-state"><div class="ei">📝</div>No questions yet. Click "Add Question" above.</div>
+  </div>
+
+  <!-- Actions -->
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn btn-green" onclick="saveTest()">
+      <div class="spin" id="spin-save"></div>
+      <span id="save-btn-text">💾 Save Test</span>
+    </button>
+    <button class="btn btn-ghost" onclick="clearBuilder()">🗑 Clear</button>
+    <span id="save-feedback" style="font-size:.78rem;color:var(--green);display:none">✓ Saved!</span>
+  </div>
+
+  <!-- Saved Tests List -->
+  <div class="test-list-wrap">
+    <div class="divider"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <h3 style="font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700">Saved Tests</h3>
+      <button class="btn btn-ghost btn-sm" onclick="renderSavedTests()">↻ Refresh</button>
+    </div>
+    <div id="saved-tests-list"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════ STUDENT PAGE ═══════════════ -->
+<div id="page-student" class="page">
+<div class="student-wrap">
+  <!-- Screen A: pick test -->
+  <div id="s-pick-screen">
+    <div class="pick-header">
+      <h2>Choose Your Test</h2>
+      <p>Select the test assigned by your teacher and fill in your details.</p>
+    </div>
+    <div id="test-pick-grid" class="test-pick-grid"></div>
+    <div id="no-tests-msg" class="empty-state" style="display:none">
+      <div class="ei">📭</div>
+      <p>No tests available yet.<br>Ask your teacher to create and save a test.</p>
+    </div>
+  </div>
+
+  <!-- Screen B: auth + exam -->
+  <div id="s-exam-screen" style="display:none">
+    <!-- Auth -->
+    <div class="s-auth-card" id="s-auth-card">
+      <h3>Your Information</h3>
+      <p>Fill in before starting. This will appear in the Telegram report.</p>
+      <div class="form-row2">
+        <div class="field">
+          <label>Full Name <span style="color:var(--red)">*</span></label>
+          <input type="text" id="s-name" placeholder="e.g. Aibek Akhmetov" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>Group <span style="color:var(--red)">*</span></label>
+          <input type="text" id="s-group" placeholder="e.g. ENG-202" autocomplete="off"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam header -->
+    <div class="exam-header" id="s-exam-header"></div>
+
+    <!-- Progress -->
+    <div class="exam-progress">
+      <span class="ep-label">Progress</span>
+      <div class="ep-bar-wrap"><div class="ep-bar" id="s-ep-bar" style="width:0%"></div></div>
+      <span class="ep-count" id="s-ep-count">0 / 0</span>
+    </div>
+
+    <!-- Questions -->
+    <div id="s-questions"></div>
+
+    <!-- Submit -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:8px">
+      <button class="btn btn-ghost btn-sm" onclick="backToPick()">← Back</button>
+      <button class="btn btn-primary" id="s-submit-btn" onclick="submitExam()">
+        <div class="spin" id="s-spin"></div>
+        <span id="s-submit-text">📤 Submit Test</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Screen C: result -->
+  <div id="s-result-screen" style="display:none"></div>
+</div>
+</div>
+
+<!-- ═══════════════ SETTINGS PAGE ═══════════════ -->
+<div id="page-settings" class="page">
+<div class="settings-wrap">
+  <h2>⚙️ Settings</h2>
+  <p class="sub">Configure your Telegram bot to receive student results in real-time.</p>
+
+  <div class="setting-group">
+    <h4><span>📲</span> Telegram Bot Configuration</h4>
+
+    <div class="field" style="margin-bottom:14px">
+      <label>Bot Token <span style="color:var(--red)">*</span></label>
+      <input type="text" id="cfg-bot-token" placeholder="123456789:AABBccDDee..." autocomplete="off"/>
+    </div>
+    <div class="field" style="margin-bottom:14px">
+      <label>Chat ID <span style="color:var(--red)">*</span></label>
+      <input type="text" id="cfg-chat-id" placeholder="-100xxxxxxxxxx or @channel_name" autocomplete="off"/>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn btn-tg" onclick="saveTgConfig()">💾 Save Config</button>
+      <button class="btn btn-ghost btn-sm" onclick="testTgMessage()">
+        <div class="spin" id="spin-tg-test"></div>
+        <span id="tg-test-text">🧪 Send Test Message</span>
+      </button>
+      <span id="tg-save-status"></span>
+    </div>
+
+    <div class="tg-how">
+      <h5>How to get your Bot Token & Chat ID:</h5>
+      <ol>
+        <li>Open Telegram and search for <code>@BotFather</code></li>
+        <li>Send <code>/newbot</code> — follow instructions — copy the token</li>
+        <li>Add your bot to a group/channel and make it Admin</li>
+        <li>Send any message in the group, then open:<br>
+            <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></li>
+        <li>Find <code>"chat":{"id": -100XXXXXXXX}</code> — that's your Chat ID</li>
+        <li>Or simply message <a href="https://t.me/userinfobot" target="_blank">@userinfobot</a> to get your personal Chat ID</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <h4><span>🗄️</span> Data Management</h4>
+    <p style="font-size:.82rem;color:var(--muted);margin-bottom:14px">All tests are stored in your browser's localStorage. Export to keep a backup.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="exportTests()">📥 Export Tests (JSON)</button>
+      <button class="btn btn-danger btn-sm" onclick="clearAllTests()">🗑 Delete All Tests</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div><!-- /.shell -->
+
+<div id="toast-wrap"></div>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════ -->
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let questionCounter = 0;
+let activeTestId    = null;   // test being taken by student
+let currentExamData = null;   // { test, studentName, studentGroup }
+
+/* ═══════════════════════════════════════
+   STORAGE HELPERS
+═══════════════════════════════════════ */
+const LS = {
+  getTests:  ()    => JSON.parse(localStorage.getItem('edutest_tests')  || '[]'),
+  saveTests: (arr) => localStorage.setItem('edutest_tests', JSON.stringify(arr)),
+  getCfg:    ()    => JSON.parse(localStorage.getItem('edutest_cfg')    || '{}'),
+  saveCfg:   (obj) => localStorage.setItem('edutest_cfg', JSON.stringify(obj)),
+};
+/* ═══════════════════════════════════════
+   ПРЕДУСТАНОВЛЕННАЯ КОНФИГУРАЦИЯ TELEGRAM
+   (токен и Chat ID уже вшиты в файл)
+═══════════════════════════════════════ */
+const PRESET_TG = {
+  botToken: '8814499664:AAHfkcM8IDK-A7tJTjxXCkt_PKQW8yAB3Ao',
+  chatId:   '-5198265410'
+};
+// Автоматически сохраняем при первом открытии
+(function() {
+  const cfg = LS.getCfg();
+  if (!cfg.botToken) {
+    LS.saveCfg(PRESET_TG);
+  }
+})();
+
+
+/* ═══════════════════════════════════════
+   PAGE ROUTER
+═══════════════════════════════════════ */
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const idx = {teacher:0,student:1,settings:2}[name];
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+
+  if (name === 'student')  initStudentPage();
+  if (name === 'teacher')  renderSavedTests();
+  if (name === 'settings') loadCfgFields();
+  updateTgStatusInline();
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function toast(msg, type='success') {
+  const w = document.getElementById('toast-wrap');
+  const d = document.createElement('div');
+  d.className = 'toast ' + type;
+  d.innerHTML = `<span>${type==='success'?'✅':type==='info'?'ℹ️':'❌'}</span> ${msg}`;
+  w.appendChild(d);
+  setTimeout(() => d.remove(), 4500);
+}
+
+/* ═══════════════════════════════════════
+   QUESTION BUILDER
+═══════════════════════════════════════ */
+function addQuestion(data = null) {
+  questionCounter++;
+  const id = questionCounter;
+  const container = document.getElementById('questions-container');
+  document.getElementById('no-q-msg').style.display = 'none';
+
+  const opts = data ? data.options : ['', '', '', ''];
+  const correctIdx = data ? data.correctIndex : 0;
+  const qText = data ? data.text : '';
+  const letters = ['A','B','C','D','E','F'];
+
+  const card = document.createElement('div');
+  card.className = 'q-card-build';
+  card.id = 'qcard-' + id;
+
+  let optsHtml = opts.map((o, i) => `
+    <div class="option-build-row" id="optrow-${id}-${i}">
+      <input type="radio" class="correct-radio" name="correct-${id}" value="${i}" title="Mark as correct answer"
+        ${i === correctIdx ? 'checked' : ''}
+        onchange="highlightCorrect(${id})"/>
+      <div class="opt-letter">${letters[i]}</div>
+      <input class="opt-input" type="text" placeholder="Option ${letters[i]}" value="${o}"
+        id="opt-${id}-${i}"/>
+      ${i === correctIdx ? '<span class="opt-correct-label">✓ Correct</span>' : ''}
+    </div>`).join('');
+
+  card.innerHTML = `
+    <button class="q-delete-btn" onclick="deleteQuestion(${id})" title="Delete question">✕</button>
+    <div class="q-head">
+      <span class="q-num-badge">Q${id}</span>
+      <input type="text" placeholder="Enter question text here…" id="qtext-${id}"
+        value="${qText}" style="flex:1;background:var(--surface);border:1.5px solid var(--border2);border-radius:var(--r2);padding:9px 13px;color:var(--text);font-family:'Epilogue',sans-serif;font-size:.9rem;outline:none"/>
+    </div>
+    <div class="options-build" id="opts-${id}">${optsHtml}</div>
+    <button class="add-opt-btn" onclick="addOption(${id})">＋ Add Option</button>
+  `;
+  container.appendChild(card);
+  highlightCorrect(id);
+}
+
+function addOption(qid) {
+  const container = document.getElementById('opts-' + qid);
+  const existing  = container.querySelectorAll('.option-build-row').length;
+  if (existing >= 6) { toast('Maximum 6 options per question.', 'error'); return; }
+  const letters = ['A','B','C','D','E','F'];
+  const i = existing;
+  const row = document.createElement('div');
+  row.className = 'option-build-row';
+  row.id = `optrow-${qid}-${i}`;
+  row.innerHTML = `
+    <input type="radio" class="correct-radio" name="correct-${qid}" value="${i}" title="Mark as correct"
+      onchange="highlightCorrect(${qid})"/>
+    <div class="opt-letter">${letters[i]}</div>
+    <input class="opt-input" type="text" placeholder="Option ${letters[i]}" id="opt-${qid}-${i}"/>
+  `;
+  container.appendChild(row);
+}
+
+function highlightCorrect(qid) {
+  const container = document.getElementById('opts-' + qid);
+  container.querySelectorAll('.option-build-row').forEach(row => {
+    const label = row.querySelector('.opt-correct-label');
+    if (label) label.remove();
+  });
+  const checked = container.querySelector(`input[name="correct-${qid}"]:checked`);
+  if (checked) {
+    const row = checked.closest('.option-build-row');
+    const span = document.createElement('span');
+    span.className = 'opt-correct-label';
+    span.textContent = '✓ Correct';
+    row.appendChild(span);
+  }
+}
+
+function deleteQuestion(id) {
+  document.getElementById('qcard-' + id)?.remove();
+  const remaining = document.querySelectorAll('.q-card-build');
+  if (remaining.length === 0) document.getElementById('no-q-msg').style.display = 'block';
+}
+
+/* ═══════════════════════════════════════
+   COLLECT + SAVE TEST
+═══════════════════════════════════════ */
+function collectTest() {
+  const title   = document.getElementById('test-title').value.trim();
+  const subject = document.getElementById('test-subject').value.trim();
+  const desc    = document.getElementById('test-desc').value.trim();
+
+  if (!title) { toast('Please enter a test title.', 'error'); return null; }
+
+  const cards = document.querySelectorAll('.q-card-build');
+  if (cards.length === 0) { toast('Add at least one question.', 'error'); return null; }
+
+  const questions = [];
+  let valid = true;
+  cards.forEach(card => {
+    const id  = card.id.replace('qcard-','');
+    const txt = document.getElementById('qtext-' + id)?.value.trim();
+    if (!txt) { toast('Question text cannot be empty.', 'error'); valid = false; return; }
+
+    const optInputs = card.querySelectorAll('.opt-input');
+    const options   = [];
+    optInputs.forEach(inp => options.push(inp.value.trim()));
+    if (options.filter(o => o).length < 2) { toast('Each question needs at least 2 options.', 'error'); valid = false; return; }
+
+    const correctRadio = card.querySelector(`input[name="correct-${id}"]:checked`);
+    const correctIndex = correctRadio ? parseInt(correctRadio.value) : 0;
+    if (!options[correctIndex]) { toast('Mark a valid correct answer for each question.', 'error'); valid = false; return; }
+
+    questions.push({ text: txt, options, correctIndex });
+  });
+
+  if (!valid) return null;
+  return { id: Date.now(), title, subject, desc, questions, createdAt: new Date().toLocaleString() };
+}
+
+function saveTest() {
+  const test = collectTest();
+  if (!test) return;
+
+  const btn = document.getElementById('spin-save');
+  const lbl = document.getElementById('save-btn-text');
+  btn.style.display = 'block'; lbl.textContent = 'Saving…';
+
+  setTimeout(() => {
+    const tests = LS.getTests();
+    tests.push(test);
+    LS.saveTests(tests);
+    btn.style.display = 'none'; lbl.textContent = '💾 Save Test';
+    const fb = document.getElementById('save-feedback');
+    fb.style.display = 'inline';
+    setTimeout(() => fb.style.display = 'none', 3000);
+    renderSavedTests();
+    toast(`Test "${test.title}" saved! Students can now take it.`);
+  }, 400);
+}
+
+function clearBuilder() {
+  if (!confirm('Clear the current test builder?')) return;
+  document.getElementById('test-title').value   = '';
+  document.getElementById('test-subject').value = '';
+  document.getElementById('test-desc').value    = '';
+  document.getElementById('questions-container').innerHTML = '';
+  document.getElementById('no-q-msg').style.display = 'block';
+  questionCounter = 0;
+}
+
+/* ═══════════════════════════════════════
+   SAVED TESTS LIST
+═══════════════════════════════════════ */
+function renderSavedTests() {
+  const list  = document.getElementById('saved-tests-list');
+  const tests = LS.getTests();
+  if (tests.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="ei">📭</div><p>No saved tests yet.</p></div>';
+    return;
+  }
+  list.innerHTML = tests.map(t => `
+    <div class="saved-test-card">
+      <div class="saved-test-icon">📋</div>
+      <div class="saved-test-info">
+        <div class="saved-test-name">${esc(t.title)}</div>
+        <div class="saved-test-meta">
+          ${t.subject ? `<span>📚 ${esc(t.subject)}</span>` : ''}
+          <span>❓ ${t.questions.length} questions</span>
+          <span>🕐 ${t.createdAt}</span>
+        </div>
+      </div>
+      <div class="saved-test-actions">
+        <button class="btn btn-ghost btn-sm" onclick="loadTestToBuilder(${t.id})">✏️ Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteTest(${t.id})">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function deleteTest(id) {
+  if (!confirm('Delete this test permanently?')) return;
+  LS.saveTests(LS.getTests().filter(t => t.id !== id));
+  renderSavedTests();
+  toast('Test deleted.', 'info');
+}
+
+function loadTestToBuilder(id) {
+  const test = LS.getTests().find(t => t.id === id);
+  if (!test) return;
+  clearBuilder();
+  document.getElementById('test-title').value   = test.title;
+  document.getElementById('test-subject').value = test.subject || '';
+  document.getElementById('test-desc').value    = test.desc   || '';
+  test.questions.forEach(q => addQuestion(q));
+  toast(`"${test.title}" loaded into builder.`, 'info');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ═══════════════════════════════════════
+   STUDENT FLOW
+═══════════════════════════════════════ */
+function initStudentPage() {
+  const grid  = document.getElementById('test-pick-grid');
+  const empty = document.getElementById('no-tests-msg');
+  const tests = LS.getTests();
+  backToPick(); // reset screens
+
+  if (tests.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = tests.map(t => `
+    <div class="test-pick-card" onclick="startTest(${t.id})">
+      <div class="tpc-icon">📋</div>
+      <div class="tpc-name">${esc(t.title)}</div>
+      <div class="tpc-meta">
+        ${t.subject ? esc(t.subject) + ' · ' : ''}${t.questions.length} questions
+      </div>
+      <div class="tpc-arrow">Start test →</div>
+    </div>
+  `).join('');
+}
+
+function startTest(id) {
+  const test = LS.getTests().find(t => t.id === id);
+  if (!test) return;
+  activeTestId = id;
+
+  // build exam header
+  document.getElementById('s-exam-header').innerHTML = `
+    <h2>${esc(test.title)}</h2>
+    <p>${test.subject ? `<span class="tag tag-blue" style="margin-right:8px">${esc(test.subject)}</span>` : ''}
+       ${test.desc ? esc(test.desc) : `${test.questions.length} questions. Choose one answer per question.`}</p>
+  `;
+
+  // update progress
+  updateStudentProgress(test);
+
+  // render questions
+  const qWrap = document.getElementById('s-questions');
+  const letters = ['A','B','C','D','E','F'];
+  qWrap.innerHTML = test.questions.map((q, qi) => `
+    <div class="sq-card">
+      <div class="sq-num">Question ${String(qi+1).padStart(2,'0')}</div>
+      <div class="sq-text">${esc(q.text)}</div>
+      <div class="sq-options">
+        ${q.options.map((opt, oi) => opt ? `
+          <label class="sq-opt-label">
+            <input type="radio" name="sq-q${qi}" value="${oi}" onchange="updateStudentProgressLive('${test.id}', ${test.questions.length})"/>
+            <span class="sq-radio"></span>
+            <span class="sq-opt-key">${letters[oi]}</span>
+            ${esc(opt)}
+          </label>` : '').join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // show screens
+  document.getElementById('s-pick-screen').style.display  = 'none';
+  document.getElementById('s-exam-screen').style.display  = 'block';
+  document.getElementById('s-result-screen').style.display = 'none';
+  // reset submit btn
+  document.getElementById('s-submit-btn').disabled = false;
+  document.getElementById('s-spin').style.display  = 'none';
+  document.getElementById('s-submit-text').textContent = '📤 Submit Test';
+}
+
+function updateStudentProgressLive(testId, total) {
+  const answered = [...document.querySelectorAll('#s-questions .sq-card')].filter(
+    (_, i) => document.querySelector(`input[name="sq-q${i}"]:checked`)
+  ).length;
+  document.getElementById('s-ep-bar').style.width = (answered/total*100) + '%';
+  document.getElementById('s-ep-count').textContent = answered + ' / ' + total;
+}
+
+function updateStudentProgress(test) {
+  document.getElementById('s-ep-bar').style.width = '0%';
+  document.getElementById('s-ep-count').textContent = '0 / ' + test.questions.length;
+}
+
+function backToPick() {
+  document.getElementById('s-pick-screen').style.display   = 'block';
+  document.getElementById('s-exam-screen').style.display   = 'none';
+  document.getElementById('s-result-screen').style.display = 'none';
+  activeTestId = null;
+}
+
+/* ═══════════════════════════════════════
+   SUBMIT + TELEGRAM
+═══════════════════════════════════════ */
+async function submitExam() {
+  const name  = document.getElementById('s-name').value.trim();
+  const group = document.getElementById('s-group').value.trim();
+  if (!name)  { document.getElementById('s-name').focus();  toast('Please enter your full name.', 'error'); return; }
+  if (!group) { document.getElementById('s-group').focus(); toast('Please enter your group.', 'error'); return; }
+
+  const test = LS.getTests().find(t => t.id === activeTestId);
+  if (!test) { toast('Test not found.', 'error'); return; }
+
+  const total     = test.questions.length;
+  const letters   = ['A','B','C','D','E','F'];
+  const answers   = [];
+  let   score     = 0;
+  let   allAnswered = true;
+
+  test.questions.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="sq-q${i}"]:checked`);
+    if (!sel) { allAnswered = false; return; }
+    const chosen  = parseInt(sel.value);
+    const correct = q.correctIndex;
+    const isRight = chosen === correct;
+    if (isRight) score++;
+    answers.push({
+      question: q.text,
+      chosen:   letters[chosen] + ') ' + (q.options[chosen] || '?'),
+      correct:  letters[correct] + ') ' + (q.options[correct] || '?'),
+      isRight
+    });
+  });
+
+  if (!allAnswered) { toast(`Please answer all ${total} questions before submitting.`, 'error'); return; }
+
+  // set loading
+  const btn = document.getElementById('s-submit-btn');
+  btn.disabled = true;
+  document.getElementById('s-spin').style.display = 'block';
+  document.getElementById('s-submit-text').textContent = 'Sending…';
+
+  const pct = Math.round(score / total * 100);
+  const ts  = new Date().toLocaleString('en-GB');
+
+  // build Telegram message
+  const emoji  = pct >= 80 ? '🏆' : pct >= 60 ? '✅' : pct >= 40 ? '⚠️' : '❌';
+  const lines  = answers.map((a, i) =>
+    `${a.isRight ? '✅' : '❌'} <b>Q${i+1}:</b> ${a.chosen} ${a.isRight ? '' : `→ correct: ${a.correct}`}`
+  ).join('\n');
+
+  const tgMsg = `${emoji} <b>NEW TEST RESULT</b>
+
+👤 <b>Student:</b> ${name}
+📚 <b>Group:</b> ${group}
+📋 <b>Test:</b> ${test.title}${test.subject ? ` (${test.subject})` : ''}
+🕐 <b>Submitted:</b> ${ts}
+
+📊 <b>Score: ${score}/${total} (${pct}%)</b>
+
+<b>Answer breakdown:</b>
+${lines}`;
+
+  const cfg = LS.getCfg();
+  let tgSent = false;
+
+  if (cfg.botToken && cfg.chatId) {
+    try {
+      const resp = await fetch(
+        `https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id:    cfg.chatId,
+          text:       tgMsg,
+          parse_mode: 'HTML'
+        })
+      });
+      const data = await resp.json();
+      tgSent = data.ok;
+    } catch(e) {
+      console.error('TG error:', e);
+    }
+  }
+
+  // Show result
+  showResult({ test, name, group, score, total, pct, answers, tgSent });
+
+  btn.disabled = false;
+  document.getElementById('s-spin').style.display = 'none';
+  document.getElementById('s-submit-text').textContent = '📤 Submit Test';
+}
+
+function showResult({ test, name, group, score, total, pct, answers, tgSent }) {
+  const color  = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
+  const msg    = pct >= 80 ? 'Excellent work! 🏆' : pct >= 60 ? 'Good job! ✅' : pct >= 40 ? 'Keep practicing 📖' : 'Needs improvement ❌';
+  const letters = ['A','B','C','D','E','F'];
+
+  const breakdown = answers.map((a, i) => `
+    <div class="rb-row">
+      <span class="rb-q">Q${i+1}: ${esc(a.question)}</span>
+      <div class="rb-answer">
+        <span class="rb-your">${esc(a.chosen)}</span>
+        <span class="rb-badge ${a.isRight ? 'ok' : 'fail'}">${a.isRight ? '✓ Correct' : '✗ Wrong'}</span>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('s-result-screen').innerHTML = `
+    <div class="result-screen">
+      <div class="result-score-circle" style="border-color:${color}">
+        <span class="big" style="color:${color}">${pct}%</span>
+        <span class="small">${score}/${total}</span>
+      </div>
+      <h3>${msg}</h3>
+      <p>Test: <strong>${esc(test.title)}</strong><br>
+         Student: <strong>${esc(name)}</strong> · Group: <strong>${esc(group)}</strong></p>
+      ${tgSent
+        ? `<div class="tg-sent-note">📲 Results sent to teacher's Telegram successfully.</div>`
+        : `<div class="tg-sent-note" style="color:var(--red);border-color:rgba(255,92,106,.3);background:rgba(255,92,106,.06)">
+             ⚠️ Telegram not configured — ask your teacher to set it up in Settings.
+           </div>`
+      }
+      <div class="result-breakdown">${breakdown}</div>
+      <button class="btn btn-primary" onclick="backToPick();initStudentPage()">← Take Another Test</button>
+    </div>
+  `;
+  document.getElementById('s-exam-screen').style.display   = 'none';
+  document.getElementById('s-result-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+function loadCfgFields() {
+  const cfg = LS.getCfg();
+  document.getElementById('cfg-bot-token').value = cfg.botToken || '';
+  document.getElementById('cfg-chat-id').value   = cfg.chatId  || '';
+}
+
+function saveTgConfig() {
+  const token  = document.getElementById('cfg-bot-token').value.trim();
+  const chatId = document.getElementById('cfg-chat-id').value.trim();
+  if (!token || !chatId) { toast('Both Bot Token and Chat ID are required.', 'error'); return; }
+  LS.saveCfg({ botToken: token, chatId });
+  const s = document.getElementById('tg-save-status');
+  s.innerHTML = '<span class="save-status ok">✓ Saved</span>';
+  setTimeout(() => s.innerHTML = '', 3000);
+  updateTgStatusInline();
+  toast('Telegram config saved!');
+}
+
+async function testTgMessage() {
+  const cfg = LS.getCfg();
+  if (!cfg.botToken || !cfg.chatId) { toast('Save Bot Token and Chat ID first.', 'error'); return; }
+  const btn  = document.getElementById('spin-tg-test');
+  const lbl  = document.getElementById('tg-test-text');
+  btn.style.display = 'block'; lbl.textContent = 'Sending…';
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`, {
+      method: 'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ chat_id: cfg.chatId, text: '✅ <b>EduTest Pro — Connection Successful!</b>\n\nYour bot is configured correctly. Student results will appear here.', parse_mode: 'HTML' })
+    });
+    const d = await r.json();
+    if (d.ok) toast('✅ Test message sent to Telegram!');
+    else toast('Telegram error: ' + (d.description || 'unknown'), 'error');
+  } catch(e) { toast('Network error. Check token/chat ID.', 'error'); }
+  btn.style.display = 'none'; lbl.textContent = '🧪 Send Test Message';
+}
+
+function updateTgStatusInline() {
+  const cfg = LS.getCfg();
+  const el  = document.getElementById('tg-status-inline');
+  if (el) el.textContent = cfg.botToken ? 'Status: ✅ Configured' : 'Status: ⚠️ Not configured — go to Settings';
+}
+
+function exportTests() {
+  const data = JSON.stringify(LS.getTests(), null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a    = document.createElement('a');
+  a.href     = URL.createObjectURL(blob);
+  a.download = 'edutest-backup.json';
+  a.click();
+}
+
+function clearAllTests() {
+  if (!confirm('Delete ALL saved tests? This cannot be undone.')) return;
+  LS.saveTests([]);
+  renderSavedTests();
+  toast('All tests deleted.', 'info');
+}
+
+/* ═══════════════════════════════════════
+   UTILS
+═══════════════════════════════════════ */
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+updateTgStatusInline();
+renderSavedTests();
+</script>
+</body>
+</html>
